@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda de Contactos</title>
+    <title>Lista de contactos</title>
     <style>
         body {
             margin: 0;
             min-height: 100vh;
-            background: #f3f4f6;
-            color: #111827;
-            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #111;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         a {
@@ -19,203 +19,140 @@
         }
 
         .container {
-            width: min(100% - 32px, 1000px);
+            max-width: 960px;
             margin: 0 auto;
-            padding: 32px 0;
+            padding: 24px;
         }
 
         .topo {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
-            gap: 16px;
+            gap: 12px;
             margin-bottom: 24px;
+            align-items: center;
         }
 
         .titulo {
-            font-size: 28px;
-            font-weight: bold;
+            font-size: 26px;
+            font-weight: 700;
         }
 
-        .caixa {
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
-        }
-
-        .conteudo {
-            padding: 24px;
-        }
-
-        .cabecalho-caixa {
-            padding: 18px 24px;
-            border-bottom: 1px solid #e5e7eb;
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
         }
 
         h1 {
-            margin: 0;
+            margin: 0 0 18px;
             font-size: 22px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th,
-        td {
-            padding: 14px 18px;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        th {
-            background: #f9fafb;
-            color: #4b5563;
-            font-size: 14px;
-        }
-
-        .acoes,
-        .botoes {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
         }
 
         .btn {
             display: inline-block;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            background: white;
-            padding: 9px 13px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
+            border: 1px solid #2d6cdf;
+            border-radius: 8px;
+            background: #2d6cdf;
+            color: #fff;
+            padding: 10px 14px;
+            font-weight: 700;
         }
 
         .btn:hover {
-            background: #f9fafb;
+            opacity: 0.9;
         }
 
-        .btn-principal {
-            border-color: #2563eb;
-            background: #2563eb;
-            color: white;
+        .btn-secondary {
+            background: transparent;
+            color: #2d6cdf;
         }
 
-        .btn-principal:hover {
-            background: #1d4ed8;
+        .message {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border: 1px solid #a5d8ff;
+            background: #e7f5ff;
+            border-radius: 10px;
+            color: #102a43;
         }
 
-        .btn-apagar {
-            border-color: #dc2626;
-            background: #dc2626;
-            color: white;
-        }
-
-        .btn-apagar:hover {
-            background: #b91c1c;
-        }
-
-        .mensagem {
-            margin-bottom: 20px;
-            border: 1px solid #bbf7d0;
-            border-radius: 6px;
-            background: #f0fdf4;
-            padding: 12px 16px;
-            color: #166534;
-        }
-
-        .vazio {
-            padding: 32px 24px;
-            color: #4b5563;
-        }
-
-        .tabela {
-            overflow-x: auto;
-        }
-
-        .formulario {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .campo-grande {
-            grid-column: span 2;
+        .form-group {
+            margin-bottom: 16px;
         }
 
         label {
             display: block;
             margin-bottom: 6px;
-            font-weight: bold;
+            font-weight: 600;
         }
 
         input,
         textarea {
             width: 100%;
-            box-sizing: border-box;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            padding: 10px;
+            padding: 10px 12px;
+            border: 1px solid #ccd0d5;
+            border-radius: 8px;
             font: inherit;
+            color: #111;
+            background: #fff;
+            box-sizing: border-box;
         }
 
-        input:focus,
-        textarea:focus {
-            border-color: #2563eb;
-            outline: none;
+        textarea {
+            min-height: 120px;
+            resize: vertical;
         }
 
-        .erro {
-            margin: 6px 0 0;
-            color: #dc2626;
-            font-size: 14px;
-        }
-
-        .detalhes {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .detalhes dt {
-            color: #6b7280;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .detalhes dd {
-            margin: 6px 0 0;
-        }
-
-        .texto-longo {
-            white-space: pre-line;
-        }
-
-        .linha-titulo {
+        .field-actions {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .error {
+            margin: 6px 0 0;
+            color: #d82c0d;
+            font-size: 14px;
+        }
+
+        .list-item {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-title {
+            margin: 0 0 8px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .item-row {
+            margin: 4px 0;
+            color: #555;
+        }
+
+        .item-actions {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-actions form {
+            display: inline;
         }
 
         @media (max-width: 700px) {
-            .topo,
-            .linha-titulo {
-                align-items: stretch;
+            .topo {
                 flex-direction: column;
-            }
-
-            .formulario,
-            .detalhes {
-                grid-template-columns: 1fr;
-            }
-
-            .campo-grande {
-                grid-column: span 1;
+                align-items: stretch;
             }
         }
     </style>
@@ -223,12 +160,12 @@
 <body>
     <main class="container">
         <div class="topo">
-            <a href="{{ route('contactos.index') }}" class="titulo">Agenda de Contactos</a>
-            <a href="{{ route('contactos.create') }}" class="btn btn-principal">Novo contacto</a>
+            <a href="{{ route('contactos.index') }}" class="titulo">Lista de contactos</a>
+            <a href="{{ route('contactos.create') }}" class="btn">Novo contacto</a>
         </div>
 
         @if (session('sucesso'))
-            <div class="mensagem">
+            <div class="message">
                 {{ session('sucesso') }}
             </div>
         @endif
